@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valmore — Lakeside residences</title>
+<meta name="claude:search" content="A cinematic, scroll-driven architecture website for a fictional development of five alpine lakeside houses called Valmore. Scrolling walks the camera from the lake into the house, room by room, zooms through a laptop screen into a second project, then slides sideways through diagonal analysis panels with line drawings before looping back to the start. Night blue photography, warm amber interiors, white and sand panels, giant extended lettering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0b1220;--paper:#f4f1ea;--ink:#16181b;--mute:#6d6a63;--sand:#b28f69;--amber:#eaa760;--wide:'Archivo',Arial Black,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--night);color:#fff;font:16px/1.55 'Archivo',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--wide);font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+p{margin:0}
+img{display:block}
+.lbl{font-size:13px;font-weight:600;font-stretch:112%;opacity:.85}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:50;background:var(--night);display:grid;place-items:center;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#loader .in{text-align:center}
+#loader .mark{width:46px;height:46px;margin:0 auto 18px;border:1.5px solid #fff;border-radius:50%;position:relative}
+#loader .mark::after{content:'';position:absolute;inset:9px 14px 13px;border:1.5px solid #fff;border-top:0;clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%);border:0;background:#fff}
+#loader b{font-family:var(--wide);font-stretch:125%;font-size:44px;font-weight:800;display:block}
+#loader small{font-size:13px;opacity:.6}
+body.ready #loader{transform:translateY(-100%)}
+</style>
+<div id="loader" role="status" aria-live="polite">
+  <div class="in"><div class="mark"></div><b id="pct">0%</b><small>Loading the valley</small></div>
+</div>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:24px;padding:18px clamp(16px,3vw,40px);color:#fff;transition:color .4s}
+nav.dark{color:var(--ink)}
+nav .logo{display:flex;align-items:center;gap:10px;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:15px;color:inherit;text-decoration:none}
+nav .logo i{width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%}
+nav ul{display:flex;gap:22px;margin:0 auto;padding:0;list-style:none}
+nav ul a{color:inherit;text-decoration:none;font-size:13px;font-weight:500;opacity:.85}
+nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline}
+nav .cta{border:1.5px solid currentColor;color:inherit;padding:10px 16px;border-radius:40px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--amber);z-index:41}
+#chap{position:fixed;right:clamp(16px,3vw,40px);bottom:22px;z-index:40;font-size:13px;font-weight:600;color:#fff;transition:color .4s}
+#chap.dark{color:var(--ink)}
+@media(max-width:860px){nav ul{display:none}nav .cta{margin-left:auto}}
+</style>
+<div id="bar"></div>
+<nav id="nav">
+  <a class="logo" href="#top" data-go="0"><i></i>VALMORE</a>
+  <ul>
+    <li><a href="#top" data-go="0">Residences</a></li>
+    <li><a href="#top" data-go="interiors">Interiors</a></li>
+    <li><a href="#top" data-go="beacon">The Beacon</a></li>
+    <li><a href="#top" data-go="analysis">Analysis</a></li>
+    <li><a href="#top" data-go="contact">Contact</a></li>
+  </ul>
+  <a class="cta" href="#top" data-go="contact">Book a private visit</a>
+</nav>
+<div id="chap">The lake</div>
+
+<style>
+#story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.layer{position:absolute;inset:0;overflow:hidden}
+.cov{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.cov>img{width:100%;height:100%;object-fit:cover}
+.frame{opacity:0}
+.frame:first-child{opacity:1}
+.title{position:absolute;left:0;right:0;top:15vh;text-align:center;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
+.title h1{font-size:clamp(52px,15vw,290px);font-weight:850;letter-spacing:-.02em;line-height:.9;white-space:nowrap;text-shadow:0 10px 60px rgba(0,10,40,.35)}
+.title h1 span{display:inline-block}
+body.ready #film .title h1 span{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--i)*.07s)}
+@keyframes rise{from{transform:translateY(60%);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+.intro{position:absolute;left:clamp(16px,3vw,40px);bottom:24px;max-width:340px;font-size:14px;line-height:1.5;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.intro .lbl{display:block;margin-bottom:6px}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;opacity:.75;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.room{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(60px,9vh,96px);opacity:0;max-width:520px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.room h2{font-size:clamp(34px,5.4vw,84px);margin-bottom:10px}
+.room p{font-size:15px;max-width:380px}
+@media(max-width:600px){.hint{display:none}.intro{bottom:54px;font-size:13px;max-width:78%}.room{bottom:60px}}
+.screen{position:absolute;left:46.83%;top:55.82%;width:6.3%;height:7.35%;overflow:hidden;opacity:0;container-type:inline-size;border-radius:1px}
+.screen img{width:100%;height:100%;object-fit:cover}
+.screen b{position:absolute;left:6cqw;top:12cqw;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:9cqw;line-height:.95}
+</style>
+<main id="story">
+<div class="stage" id="stage">
+
+  <div class="layer" id="film">
+    <div class="frame cov" data-ar="1.7917" data-fx=".5" data-fy=".46"><img src="img/hero.jpg" alt="Five timber and stone houses lit at dusk on the shore of a still mountain lake"></div>
+    <div class="frame cov" data-ar="1.7917" data-fx=".5" data-fy=".5"><img src="img/approach.jpg" alt="Glazed gable and pool at the entrance of a lake house"></div>
+    <div class="frame cov" data-ar="1.7917" data-fx=".5" data-fy=".52"><img src="img/living.jpg" alt="Double-height living room with oak slat ceiling, fireplace and floating stair"></div>
+    <div class="frame cov" data-ar="1.7917" data-fx=".52" data-fy=".55"><img src="img/kitchen.jpg" alt="Kitchen with stone island and long oak dining table facing the mountains"></div>
+    <div class="frame cov" data-ar="1.3393" data-fx=".3" data-fy=".45"><img src="img/bedroom.jpg" alt="Bedroom with oak headboard wall and a window onto forest and peaks"></div>
+    <div class="frame cov" data-ar="1.7917" data-fx=".4998" data-fy=".595" id="study"><img src="img/study.jpg" alt="Study lined with walnut bookshelves, a laptop open on the desk">
+      <div class="screen" id="screen"><img src="img/beacon.jpg" alt=""><b>THE<br>BEACON</b></div>
+    </div>
+
+    <div class="title" id="title"><h1 aria-label="Valmore"><span style="--i:0">V</span><span style="--i:1">A</span><span style="--i:2">L</span><span style="--i:3">M</span><span style="--i:4">O</span><span style="--i:5">R</span><span style="--i:6">E</span></h1></div>
+    <div class="intro" id="intro"><span class="lbl">Five residences · North shore, Lake Sorel</span>Timber, stone and glass on a glacial lake. Built to glow at dusk and disappear into the valley at night.</div>
+    <div class="hint" id="hint"><span>Scroll to enter</span><i></i></div>
+
+    <div class="room" data-i="1"><h2>Arrival</h2><p>The pool mirrors the glazed gable long before you reach the door.</p></div>
+    <div class="room" data-i="2"><h2>The great room</h2><p>A 7.4 m ceiling in oak slats, a fire facing the peaks, the stair floating to the gallery.</p></div>
+    <div class="room" data-i="3"><h2>Kitchen &amp; dining</h2><p>One stone island, one table for twelve, the valley lights below.</p></div>
+    <div class="room" data-i="4"><h2>The suite</h2><p>Waking up level with the forest edge.</p></div>
+    <div class="room" data-i="5"><h2>The study</h2><p>A library wall, and a desk aimed straight at the summit.</p></div>
+  </div>
+
+<style>
+#beacon{opacity:0;visibility:hidden}
+#beacon .cov{position:absolute;inset:0;transform-origin:62% 55%}
+#beacon .cov img{width:100%;height:100%;object-fit:cover}
+#beacon::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,12,28,.72),rgba(6,12,28,.15) 45%,transparent 70%)}
+#beacon .head{position:absolute;z-index:2;left:clamp(16px,3vw,40px);top:clamp(80px,13vh,130px);max-width:520px}
+#beacon h2{font-size:clamp(48px,8.6vw,150px);line-height:.9;margin:8px 0 18px}
+#beacon .sub{font-size:15px;max-width:360px;margin-bottom:22px}
+#beacon dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13px;margin:0}
+#beacon dt{opacity:.65}#beacon dd{margin:0;font-weight:600}
+#beacon .tag{position:absolute;z-index:2;font-size:13px;font-weight:600;padding-left:14px;border-left:1.5px solid var(--amber)}
+#beacon .head>*,#beacon .tag{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+#beacon.on .head>*,#beacon.on .tag{opacity:1;transform:none}
+#beacon.on .head>:nth-child(2){transition-delay:.08s}#beacon.on .head>:nth-child(3){transition-delay:.16s}#beacon.on .head>:nth-child(4){transition-delay:.24s}
+#beacon.on .tag{transition-delay:.35s}
+#wedge{position:absolute;inset:0;z-index:3;background:var(--paper);color:var(--ink);--w:0;clip-path:polygon(0 calc(100% - 46% * var(--w)),calc(60% * var(--w)) 100%,0 100%)}
+#wedge h3{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(28px,6vh,60px);font-size:clamp(28px,3.6vw,54px)}
+#wedge p{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(12px,3vh,30px);font-size:13px;color:var(--mute)}
+@media(max-width:700px){#beacon .tag{display:none}}
+</style>
+  <div class="layer" id="beacon">
+    <div class="cov" id="bcov"><img src="img/beacon.jpg" alt="Stone and timber residence with a glazed gable, lit at dusk among pines"></div>
+    <div class="head">
+      <span class="lbl">Residence No. 3</span>
+      <h2>THE<br>BEACON</h2>
+      <p class="sub">A stone base anchored to the slope, a timber lantern on top. The house glows toward the lake and stays closed to the road.</p>
+      <dl><dt>Living area</dt><dd>640 m²</dd><dt>Levels</dt><dd>3, stepped into the slope</dd><dt>Structure</dt><dd>Local gneiss, charred larch, triple glazing</dd><dt>Delivery</dt><dd>Spring 2027</dd></dl>
+    </div>
+    <div class="tag" style="left:58%;top:30%">12 m glazed gable</div>
+    <div class="tag" style="left:82%;top:46%">Stone volume, 3 levels</div>
+    <div class="tag" style="left:66%;top:76%">Heated pool, 18 m edge</div>
+    <div id="wedge"><h3>Analysis</h3><p>Site, idea, plan, interiors, climate</p></div>
+  </div>
+
+<style>
+#track{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform;transform:translateX(100vw);z-index:4}
+.pn{position:relative;flex:none;height:100%;width:var(--pw,90vw);padding:clamp(80px,12vh,120px) clamp(28px,8vw,140px) 40px;clip-path:polygon(8vw 0,100% 0,calc(100% - 8vw) 100%,0 100%);margin-left:-8vw;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.pn:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - 8vw) 100%,0 100%)}
+.pn.sand{background:var(--sand);color:#fff}
+.pn.dark{background:var(--night);color:#fff;clip-path:polygon(8vw 0,100% 0,100% 100%,0 100%)}
+.pn h3{font-size:clamp(30px,3.8vw,60px)}
+.pn .k{color:var(--mute);font-size:14px;max-width:420px}
+.pn.sand .k{color:#fff;opacity:.85}
+.pn svg{width:100%;height:auto;max-height:46vh;display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,3vw,44px);align-items:start;flex:1}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.figs b{display:block;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(26px,2.6vw,42px);line-height:1}
+.figs span{font-size:13px;color:var(--mute)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:8px}
+.bars i{flex:1;background:var(--ink);opacity:.85;position:relative}
+.bars i:nth-child(n+6):nth-child(-n+8){background:var(--amber);opacity:1}
+.mo{display:flex;gap:5px;font-size:11px;color:var(--mute)}.mo span{flex:1;text-align:center}
+.note{font-size:12px;color:var(--mute)}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sw div{aspect-ratio:1;border:1px solid rgba(0,0,0,.12)}
+.sw p{font-size:12px;margin-top:6px;line-height:1.3}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td{padding:7px 0;border-bottom:1px solid rgba(0,0,0,.12)}td:last-child{text-align:right;font-weight:600}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1}
+.ph figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.ph img{width:100%;flex:1;min-height:0;object-fit:cover;height:44vh}
+.ph figcaption{font-size:13px}
+.env{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,3vw,40px);flex:1}
+.env img{width:100%;height:46vh;object-fit:cover}
+ul.pts{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:14px}
+ul.pts li{padding-left:16px;border-left:2px solid var(--amber)}
+.quote{font-family:var(--wide);font-stretch:118%;font-weight:700;font-size:clamp(22px,2.4vw,36px);line-height:1.15;max-width:560px}
+.cta2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:40px;background:var(--amber);color:var(--night);font-weight:700;text-decoration:none;border:0;font-size:15px;cursor:pointer}
+.pn.dark h3{font-size:clamp(40px,6vw,104px)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:13px;opacity:.7;margin-top:auto}
+@media(max-width:800px){.pn{--pw:100vw!important;padding:84px 12vw 28px}.ph img,.env img{height:24vh}.env,.ph{grid-template-columns:1fr}.ph figure:nth-child(3){display:none}.pn svg{max-height:30vh}.sw{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+  <div class="layer" id="tracklayer" style="pointer-events:none">
+    <div id="track" style="pointer-events:auto">
+
+      <section class="pn" style="--pw:96vw" data-name="Analysis" data-tone="light" id="p-analysis">
+        <h3>Analysis</h3>
+        <p class="k">A south-facing shelf of the slope, 40 m above the water. The houses follow the old shoreline and leave the forest untouched behind them.</p>
+        <div class="cols">
+          <div class="figs">
+            <div><b>1,180 m</b><span>Altitude of the plot</span></div>
+            <div><b>0.82 ha</b><span>Plot, 11 % built</span></div>
+            <div><b>212</b><span>Sunny days a year</span></div>
+            <div><b>−14 °C</b><span>Winter design temperature</span></div>
+          </div>
+          <div>
+            <svg viewBox="0 0 420 260" fill="none" stroke="currentColor" stroke-width="1.1" aria-label="Site plan: houses along the north shore, forest behind, road above">
+              <path d="M18 186c40-22 92-30 150-26s122 8 170-6c32-9 56-8 72 0v106H18z" fill="rgba(11,18,32,.06)"/>
+              <path d="M18 186c40-22 92-30 150-26s122 8 170-6c32-9 56-8 72 0"/>
+              <path d="M18 160c50-24 110-34 170-30s110 6 150-6c34-10 62-10 82-2" stroke-dasharray="2 4" opacity=".6"/>
+              <path d="M18 128c60-26 130-36 190-32s100 4 140-8c30-9 56-8 72-2" stroke-dasharray="2 4" opacity=".45"/>
+              <path d="M18 92c70-24 140-32 200-28s90 2 130-10c28-8 52-8 70-2" stroke-dasharray="2 4" opacity=".35"/>
+              <path d="M10 40c120 14 260 10 400-6" stroke-width="5" opacity=".18"/>
+              <g fill="currentColor" stroke="none">
+                <rect x="78" y="146" width="22" height="14" transform="rotate(-8 89 153)"/>
+                <rect x="138" y="140" width="22" height="14" transform="rotate(-3 149 147)"/>
+                <rect x="198" y="140" width="22" height="14"/>
+                <rect x="258" y="140" width="22" height="14" transform="rotate(3 269 147)"/>
+                <rect x="318" y="134" width="22" height="14" transform="rotate(-6 329 141)"/>
+              </g>
+              <g font-size="10" fill="currentColor" stroke="none" font-family="Archivo,sans-serif">
+                <text x="190" y="228">Lake Sorel</text><text x="40" y="64">Forest</text><text x="300" y="30">Valley road</text><text x="196" y="132">No. 3</text>
+              </g>
+              <path d="M392 70v-26m0 0l-5 9m5-9l5 9"/><text x="388" y="82" font-size="10" fill="currentColor" stroke="none">N</text>
+            </svg>
+            <p class="note">Site plan, schematic.</p>
+          </div>
+          <div>
+            <p class="lbl">Sunshine hours per month</p>
+            <div class="bars" id="sun"></div>
+            <div class="mo" id="months"></div>
+            <p class="note" style="margin-top:8px">Sample figures for this fictional site.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pn sand" style="--pw:74vw" data-name="Guiding idea" data-tone="sand">
+        <h3>Guiding idea</h3>
+        <p class="quote">Close to the water, stone to the mountain, fire in the middle.</p>
+        <svg id="iso" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1.2" aria-label="Axonometric drawing of the house: stone base, timber gable, side wing and pool"></svg>
+        <p class="k">A heavy base holds the slope, a light timber volume opens the gable to the lake, and the hearth sits at the crossing of the two.</p>
+      </section>
+
+      <section class="pn" style="--pw:92vw" data-name="Spatial function" data-tone="light">
+        <h3>Spatial function</h3>
+        <p class="k">Day rooms on the water level, sleeping above under the roof, the study tucked into the stone wing.</p>
+        <div class="cols">
+          <svg viewBox="0 0 420 250" fill="none" stroke="currentColor" aria-label="Ground floor plan with great room, kitchen, study, entry and terrace">
+            <rect x="10" y="10" width="300" height="190" stroke-width="3"/>
+            <rect x="310" y="40" width="100" height="130" stroke-width="3"/>
+            <path d="M10 110h120M130 10v190M220 110v90M310 110h100M220 110h90" stroke-width="1.5"/>
+            <path d="M150 20h60M150 32h60M150 44h60M150 56h60M150 68h60M150 80h60" stroke-width=".8"/>
+            <rect x="10" y="200" width="300" height="40" stroke-dasharray="3 3"/>
+            <circle cx="70" cy="60" r="10"/>
+            <g font-size="11" fill="currentColor" stroke="none" font-family="Archivo,sans-serif">
+              <text x="26" y="96">Great room</text><text x="26" y="160">Kitchen &amp; dining</text><text x="146" y="160">Entry</text><text x="232" y="160">Cloak</text><text x="324" y="90">Study</text><text x="324" y="150">Wine &amp; ski</text><text x="20" y="226">Terrace and pool</text><text x="150" y="100">Stair</text>
+            </g>
+            <path d="M330 220h80" stroke-width="2"/><path d="M330 216v8M370 216v8M410 216v8"/><text x="346" y="238" font-size="10" fill="currentColor" stroke="none">0 — 10 m</text>
+          </svg>
+          <div>
+            <table id="areas"></table>
+            <p class="lbl" style="margin:22px 0 10px">Materials</p>
+            <div class="sw" id="sw"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pn" style="--pw:94vw" data-name="Interior" data-tone="light" id="p-interior">
+        <h3>Interior</h3>
+        <p class="k">Three materials inside: oak, lime plaster and the same gneiss as the walls outside.</p>
+        <div class="ph">
+          <figure><img src="img/living.jpg" alt="Great room"><figcaption>Great room, 96 m² under the gable</figcaption></figure>
+          <figure><img src="img/kitchen.jpg" alt="Kitchen and dining"><figcaption>Kitchen and dining, travertine island</figcaption></figure>
+          <figure><img src="img/bedroom.jpg" alt="Main suite"><figcaption>Main suite, oak headboard wall</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="pn sand" style="--pw:62vw" data-name="Section" data-tone="sand">
+        <h3>Section</h3>
+        <p class="k">The ground floor sits 1.2 m above the high-water line. The roof follows the slope of the ridge behind.</p>
+        <svg viewBox="0 0 420 260" fill="none" stroke="currentColor" stroke-width="1.2" aria-label="Cross-section of the house between lake and mountain">
+          <path d="M0 120l60-70 40 30 60-60 70 80 50-30 70 50 70-40" opacity=".55"/>
+          <path d="M0 200h120l40-10h150l60-30h50"/>
+          <path d="M0 206h110M0 214h90M0 222h70M0 230h50" opacity=".6"/>
+          <path d="M170 190v-70h120v70M170 120l60-60 60 60" stroke-width="2"/>
+          <path d="M200 120v70M230 120v70M260 120v70" opacity=".6"/>
+          <path d="M170 155h120" opacity=".6"/>
+          <circle cx="230" cy="176" r="6"/>
+          <path d="M130 196h40" stroke-width="3"/>
+          <g font-size="10" fill="currentColor" stroke="none" font-family="Archivo,sans-serif"><text x="10" y="250">Lake</text><text x="216" y="104">Suite</text><text x="196" y="146">Great room</text><text x="330" y="150">Ridge</text></g>
+        </svg>
+      </section>
+
+      <section class="pn" style="--pw:96vw" data-name="Environmental response" data-tone="light">
+        <h3>Environmental response</h3>
+        <div class="env">
+          <figure style="margin:0"><img src="img/lake.jpg" alt="Lake house in the forest seen from above in daylight"><figcaption class="note" style="margin-top:8px">Residence No. 5 from the lake, in summer.</figcaption></figure>
+          <div style="display:grid;gap:22px;align-content:start">
+            <svg viewBox="0 0 240 200" fill="none" stroke="currentColor" aria-label="Sun path diagram over the house">
+              <circle cx="120" cy="100" r="88" opacity=".35"/><circle cx="120" cy="100" r="58" opacity=".35"/><circle cx="120" cy="100" r="28" opacity=".35"/>
+              <path d="M120 8v184M28 100h184" opacity=".35"/>
+              <path d="M44 128C70 30 170 30 196 128" stroke="#eaa760" stroke-width="2"/>
+              <path d="M74 140C92 92 148 92 166 140" stroke="#eaa760" stroke-dasharray="3 3"/>
+              <rect x="110" y="92" width="20" height="14" fill="currentColor"/>
+              <g font-size="10" fill="currentColor" stroke="none"><text x="116" y="6">N</text><text x="216" y="104">E</text><text x="116" y="200">S</text><text x="14" y="104">W</text><text x="150" y="52">June</text><text x="150" y="112">Dec</text></g>
+            </svg>
+            <ul class="pts">
+              <li>Triple glazing toward the lake, small deep openings to the north.</li>
+              <li>Ground-source heat pump on two 180 m boreholes.</li>
+              <li>Larch from the valley, charred instead of treated.</li>
+              <li>Roof water kept for the garden and the pool.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="pn dark" style="--pw:100vw" data-name="Contact" data-tone="dark" id="p-contact">
+        <span class="lbl">Private visits by appointment</span>
+        <h3>Come and see<br>the lake at dusk.</h3>
+        <p class="k" style="color:#fff;opacity:.75">Two of the five residences are still available. Visits run Thursday to Sunday, at the hour the houses light up.</p>
+        <div><button class="cta2" id="book" type="button">Book a private visit</button></div>
+        <p id="booked" class="note" style="color:#fff;opacity:.8" aria-live="polite"></p>
+        <div class="foot"><span>Valmore Residences · Lake Sorel</span><span>visits@valmore.example</span><span>Fictional project, visuals generated with AI</span></div>
+      </section>
+
+    </div>
+  </div>
+
+<style>
+#loop{opacity:0;visibility:hidden;z-index:6}
+#loop .title{-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
+</style>
+  <div class="layer" id="loop" aria-hidden="true">
+    <div class="cov" id="lcov" data-ar="1.7917"><img src="img/hero.jpg" alt=""></div>
+    <div class="title"><h1><span>V</span><span>A</span><span>L</span><span>M</span><span>O</span><span>R</span><span>E</span></h1></div>
+    <div class="intro"><span class="lbl">Five residences · North shore, Lake Sorel</span>Timber, stone and glass on a glacial lake. Built to glow at dusk and disappear into the valley at night.</div>
+    <div class="hint"><span>Scroll to enter</span><i></i></div>
+  </div>
+
+</div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+
+/* data panels */
+const sun=[96,118,152,170,196,224,248,236,188,150,102,86];
+const months='JFMAMJJASOND'.split('');
+const mx=Math.max(...sun);
+$('#sun').innerHTML=sun.map(v=>`<i style="height:${v/mx*100}%" title="${v} h"></i>`).join('');
+$('#months').innerHTML=months.map(m=>`<span>${m}</span>`).join('');
+const areas=[['Great room',96],['Kitchen & dining',64],['Main suite',48],['Guest rooms, 3',84],['Study',22],['Spa and pool hall',70],['Total living area',640]];
+$('#areas').innerHTML=areas.map(([n,a])=>`<tr><td>${n}</td><td>${a} m²</td></tr>`).join('');
+const sw=[['#8d8a84','Local gneiss'],['#2b2622','Charred larch'],['#b88a5a','Oak'],['#5f6366','Zinc roof'],['#c9d4d6','Triple glass']];
+$('#sw').innerHTML=sw.map(([c,n])=>`<div><div style="background:${c}"></div><p>${n}</p></div>`).join('');
+
+/* axonometric house */
+{
+  const P=(x,y,z)=>[(x-y)*.866,(x+y)*.5-z];
+  const L=[];
+  const box=(x,y,z,w,d,h)=>{const c=[];for(const a of[0,w])for(const b of[0,d])for(const e of[0,h])c.push([x+a,y+b,z+e]);
+    const k=(a,b)=>L.push([c[a],c[b]]);[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>k(a,b));};
+  const roof=(x,y,z,w,d,h)=>{const m=x+w/2;const f=[[x,y,z],[m,y,z+h],[x+w,y,z]],b=[[x,y+d,z],[m,y+d,z+h],[x+w,y+d,z]];
+    L.push([f[0],f[1]],[f[1],f[2]],[b[0],b[1]],[b[1],b[2]],[f[1],b[1]],[f[0],b[0]],[f[2],b[2]]);};
+  box(0,0,0,10,9,3.2);box(0,0,3.2,10,9,2.8);roof(-.4,-.4,6,10.8,9.8,4);box(10,1.5,0,7,6,3.4);
+  for(const x of[2.5,5,7.5]){const top=6+4*(1-Math.abs(x-5)/5.4);L.push([[x,0,.4],[x,0,top-.3]]);}
+  L.push([[0,0,1.6],[10,0,1.6]]);
+  for(let i=0;i<5;i++)L.push([[11+i*1.3,1.5,.6],[11+i*1.3,1.5,2.8]]);
+  const pool=[[-2,-6,0],[12,-6,0],[12,-1.5,0],[-2,-1.5,0]];pool.forEach((p,i)=>L.push([p,pool[(i+1)%4]]));
+  for(let i=1;i<6;i++)L.push([[-2+i*2.3,-6,0],[-2+i*2.3,-1.5,0]]);
+  const pts=L.flat().map(p=>P(...p));const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs),y0=Math.min(...ys),sx=360/(Math.max(...xs)-x0),sy=260/(Math.max(...ys)-y0),s=Math.min(sx,sy);
+  const T=p=>{const q=P(...p);return `${(20+(q[0]-x0)*s).toFixed(1)} ${(20+(q[1]-y0)*s).toFixed(1)}`};
+  $('#iso').innerHTML=`<path d="${L.map(([a,b])=>`M${T(a)}L${T(b)}`).join('')}"/>`;
+}
+
+/* scroll film */
+const stage=$('#stage'),story=$('#story'),frames=$$('#film .frame'),rooms=$$('.room'),title=$('#title'),intro=$('#intro'),hint=$('#hint'),
+  screen=$('#screen'),film=$('#film'),beacon=$('#beacon'),bcov=$('#bcov'),wedge=$('#wedge'),track=$('#track'),loop=$('#loop'),lcov=$('#lcov'),
+  nav=$('#nav'),chap=$('#chap'),bar=$('#bar'),panels=$$('#track .pn');
+const names=['The lake','Arrival','The great room','Kitchen & dining','The suite','The study'];
+let W,H,seg,total,trackW;
+
+function place(el,ar,fx,fy,s,k){
+  const cw=Math.max(W,H*ar),ch=cw/ar;
+  const bx=(W-cw)/2+fx*cw,by=(H-ch)/2+fy*ch;
+  const px=bx+(W/2-bx)*k,py=by+(H/2-by)*k;
+  el.style.width=cw+'px';el.style.height=ch+'px';
+  el.style.transform=`translate3d(${(px-fx*cw*s).toFixed(2)}px,${(py-fy*ch*s).toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+}
+function layout(){
+  W=innerWidth;H=stage.clientHeight;trackW=track.scrollWidth;
+  seg={film:6*H,zoom:1.4*H,hold:.7*H,wedge:.6*H,track:trackW,outro:1.2*H};
+  total=Object.values(seg).reduce((a,b)=>a+b,0);
+  story.style.height=(total+H)+'px';
+  place(lcov,1.7917,.5,.46,1,0);
+}
+const starts=()=>{let a=0;const o={};for(const k in seg){o[k]=a;a+=seg[k];}return o;};
+
+let cur=0,target=0,raf=0;
+function render(y){
+  let r=y;
+  const f=clamp(r/seg.film,0,1)*6;r-=seg.film;
+  const z=clamp(r/seg.zoom);r-=seg.zoom;
+  const b=clamp(r/seg.hold);r-=seg.hold;
+  const w=clamp(r/seg.wedge);r-=seg.wedge;
+  const t=clamp(r/seg.track);r-=seg.track;
+  const o=clamp(r/seg.outro);
+
+  /* film frames */
+  frames.forEach((el,i)=>{
+    const lt=f-i,last=i===frames.length-1;
+    const vis=(lt>-.3&&(lt<1.05||last))&&z<1;
+    el.style.visibility=vis?'visible':'hidden';
+    if(!vis)return;
+    el.style.opacity=i===0?1:clamp((lt+.3)/.3);
+    const ar=+el.dataset.ar,fx=+el.dataset.fx,fy=+el.dataset.fy;
+    const d=i===0?clamp(lt):clamp((lt+.3)/1.3);
+    if(!last){place(el,ar,fx,fy,1+.34*d,0);return;}
+    const cw=Math.max(W,H*ar),ch=cw/ar,S=Math.max(W/(.063*cw),H/(.0735*ch))*1.04;
+    const s0=1+.12*d,e=ease(z);
+    place(el,ar,fx,fy,s0*Math.pow(S/s0,e),e);
+  });
+  screen.style.opacity=clamp(z/.12);
+  rooms.forEach(el=>{const lt=f-(+el.dataset.i);el.style.opacity=(clamp((lt-.02)/.14)*(1-clamp((lt-.72)/.14))).toFixed(3);el.style.transform=`translateY(${(1-clamp((lt-.02)/.2))*24}px)`;});
+  const tf=clamp(f/.55);
+  title.style.opacity=1-tf;title.style.transform=`translateY(${-tf*22}vh) scale(${1+tf*.08})`;
+  intro.style.opacity=hint.style.opacity=1-clamp(f/.25);
+  film.style.visibility=z>=1?'hidden':'visible';
+
+  /* beacon */
+  const bo=clamp((z-.74)/.2);
+  beacon.style.opacity=bo;beacon.style.visibility=bo>0?'visible':'hidden';
+  beacon.classList.toggle('on',bo>=1);
+  bcov.style.transform=`scale(${1.08-.08*b-.03*w})`;
+  wedge.style.setProperty('--w',ease(w).toFixed(4));
+
+  /* track */
+  const tx=W-t*trackW;
+  track.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;
+  $('#tracklayer').style.visibility=t>0?'visible':'hidden';
+
+  /* loop back to the lake */
+  loop.style.opacity=o;loop.style.visibility=o>0?'visible':'hidden';
+
+  /* chrome */
+  let name,dark=false;
+  if(o>.5)name=names[0];
+  else if(t>0){let best=null;for(const p of panels){if(tx+p.offsetLeft+W*.08<=W*.5)best=p;}name=best?best.dataset.name:'The Beacon';dark=!!best&&best.dataset.tone==='light';}
+  else if(z>.74)name=w>.5?'Analysis':'The Beacon';
+  else name=names[Math.min(5,Math.floor(f+.3))];
+  if(chap.textContent!==name)chap.textContent=name;
+  nav.classList.toggle('dark',dark);chap.classList.toggle('dark',dark);
+  bar.style.width=(y/total*100).toFixed(2)+'%';
+}
+function tick(){
+  cur+=(target-cur)*.14;
+  if(Math.abs(target-cur)<.4)cur=target;
+  if(cur>=total-3&&target>=total-3){scrollTo(0,0);cur=target=0;}
+  render(cur);
+  raf=cur!==target?requestAnimationFrame(tick):0;
+}
+function onScroll(){
+  target=scrollY;
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+addEventListener('scroll',onScroll,{passive:true});
+const ro=new ResizeObserver(()=>{layout();target=cur=scrollY;render(cur);});ro.observe(document.documentElement);
+layout();render(0);
+
+/* nav jumps */
+const jump=k=>{const s=starts();const y={0:0,interiors:H*2,beacon:s.hold+H*.2,analysis:s.track+W,contact:s.track+seg.track-2}[k]??0;scrollTo({top:y,behavior:'smooth'});};
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jump(a.dataset.go);}));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){scrollBy({top:H*.8,behavior:'smooth'});}if(e.key==='ArrowLeft'){scrollBy({top:-H*.8,behavior:'smooth'});}});
+$('#book').addEventListener('click',()=>{$('#booked').textContent='This is a demonstration site: no request was sent. Write to visits@valmore.example to arrange a visit.';});
+
+/* loader with real progress */
+const imgs=[...new Set($$('img').map(i=>i.currentSrc||i.src))];let done=0;
+const finish=()=>document.body.classList.add('ready');
+imgs.forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{done++;$('#pct').textContent=Math.round(done/imgs.length*100)+'%';if(done===imgs.length)setTimeout(finish,350);};im.src=src;});
+setTimeout(finish,9000);
+}
+</script>
+</body>
+</html>
